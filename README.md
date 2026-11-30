@@ -99,6 +99,13 @@
 <td align="center"><a href="10-pay-button/prompt.md">prompt.md</a></td>
 <td align="center"><a href="10-pay-button/index.html">index.html</a></td>
 </tr>
+<tr>
+<td align="center">11</td>
+<td align="center">منيو مطعم… بيبيع ولا لا؟</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/11-restaurant-menu/">▶ افتح المنيو</a></td>
+<td align="center"><a href="11-restaurant-menu/prompt.md">prompt.md</a></td>
+<td align="center"><a href="11-restaurant-menu/index.html">index.html</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">أسئلة المقابلات</h2>

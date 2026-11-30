@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطعم سفرة · المنيو</title>
+<meta name="description" content="منيو مطعم سفرة: مقبلات، مشاوي، سندويش، حلويات ومشروبات. اطلب مباشرة على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fbf6ef; --card: #ffffff; --ink: #1f1611; --muted: #7a6654; --line: #ecdfcd; --accent: #b8732c; --wa: #25d366; }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 130px; }
+  body { margin: 0; font-family: Cairo, system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 18px 16px 10px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 46px; height: 46px; border-radius: 14px; background: var(--ink); color: #f3c58f; display: grid; place-items: center; font-size: 24px; flex: none; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 900; }
+  header p { margin: 0; font-size: 13px; color: var(--muted); }
+  .lang { margin-inline-start: auto; display: flex; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; flex: none; }
+  .lang button { font: 700 13px Cairo, sans-serif; border: 0; background: transparent; color: var(--muted); padding: 6px 10px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  /* categories stay visible while scrolling */
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(251,246,239,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  nav ul { list-style: none; margin: 0; padding: 10px 12px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  nav a { display: block; white-space: nowrap; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink); padding: 7px 14px; border-radius: 99px; background: #fff; border: 2px solid var(--line); }
+  nav a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { padding: 6px 12px 100px; }
+  section h2 { font-size: 18px; margin: 18px 4px 8px; }
+  .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px; margin-bottom: 8px; }
+  .pic { width: 64px; height: 64px; border-radius: 14px; display: grid; place-items: center; font-size: 32px; }
+  .item h3 { margin: 0; font-size: 16px; }
+  .item p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .price { font-weight: 900; font-size: 17px; color: var(--accent); white-space: nowrap; direction: ltr; }
+  .order { font: 700 12.5px Cairo, sans-serif; text-decoration: none; color: #fff; background: var(--wa); border-radius: 10px; padding: 5px 10px; white-space: nowrap; }
+  .fab { position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 6; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; background: var(--wa); font-weight: 900; padding: 12px 18px; border-radius: 99px; box-shadow: 0 10px 24px rgba(37,211,102,.35); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0 30px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">🍽️</div>
+  <div><h1 id="name"></h1><p id="tag"></p></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="ar">ع</button>
+    <button type="button" data-l="en">EN</button>
+  </div>
+</header>
+<nav aria-label="الأقسام"><ul id="cats"></ul></nav>
+<main id="menu"></main>
+<a class="fab" id="fab" target="_blank" rel="noopener"></a>
+<footer id="foot"></footer>
+
+<script>
+  const WA = 'https://wa.me/?text=';   // add the restaurant number after wa.me/ (e.g. wa.me/905xxxxxxxxx)
+  const T = {
+    ar: { name: 'مطعم سفرة', tag: 'أكل بيتي · توصيل سريع', order: 'اطلب', fab: '💬 اطلب على واتساب', msg: 'مرحبا، بدي اطلب: ', hi: 'مرحبا، بدي اطلب من المنيو', cur: '₺', nav: 'الأقسام',
+          foot: 'مثال من <a href="https://github.com/promptjicode/promptjicode">PromptjiCode</a> · البرومبت والكود على GitHub' },
+    en: { name: 'Sufra Restaurant', tag: 'Home cooking · Fast delivery', order: 'Order', fab: '💬 Order on WhatsApp', msg: 'Hi, I would like to order: ', hi: 'Hi, I would like to order from the menu', cur: '₺', nav: 'Categories',
+          foot: 'An example by <a href="https://github.com/promptjicode/promptjicode">PromptjiCode</a> · prompt and code on GitHub' },
+  };
+  const MENU = [
+    { id: 'starters', ar: 'مقبلات', en: 'Starters', items: [
+      ['🫘', '#f3e3c3', 'حمص', 'Hummus', 'حمص بطحينة وزيت زيتون', 'Chickpeas with tahini and olive oil', 85],
+      ['🍆', '#e6dbef', 'متبل', 'Mutabbal', 'باذنجان مشوي بالطحينة', 'Smoky eggplant with tahini', 85],
+      ['🥗', '#dcefd6', 'فتوش', 'Fattoush', 'خضار طازجة مع خبز محمص ودبس رمان', 'Fresh salad, toasted bread, pomegranate', 95] ] },
+    { id: 'grill', ar: 'مشاوي', en: 'Grill', items: [
+      ['🍢', '#f6dcc8', 'شيش طاووق', 'Shish tawook', 'دجاج متبل مع ثوم وبطاطا', 'Marinated chicken, garlic sauce, fries', 320],
+      ['🥩', '#f2d2cf', 'كباب حلبي', 'Aleppo kebab', 'لحمة غنم مفرومة مع بقدونس', 'Minced lamb with parsley', 350],
+      ['🔥', '#f7e0c2', 'مشكل مشاوي', 'Mixed grill', 'طاووق وكباب وريش لشخصين', 'Tawook, kebab and lamb chops for two', 480] ] },
+    { id: 'sandwich', ar: 'سندويش', en: 'Sandwiches', items: [
+      ['🌯', '#efe3cf', 'شاورما دجاج', 'Chicken shawarma', 'بخبز صاج مع ثوم ومخلل', 'Saj bread, garlic and pickles', 140],
+      ['🧆', '#e3ecd2', 'فلافل', 'Falafel', 'فلافل مع طحينة وخضار', 'Falafel, tahini and vegetables', 90] ] },
+    { id: 'sweets', ar: 'حلويات', en: 'Desserts', items: [
+      ['🧀', '#f8e4c6', 'كنافة', 'Kunafa', 'كنافة نابلسية بالجبنة', 'Cheese kunafa', 160],
+      ['🍮', '#f4ecdd', 'مهلبية', 'Muhallebi', 'حليب بماء الزهر والفستق', 'Milk pudding with pistachio', 90] ] },
+    { id: 'drinks', ar: 'مشروبات', en: 'Drinks', items: [
+      ['🍋', '#eef3cf', 'ليموناضة بالنعناع', 'Mint lemonade', 'ليمون طازج ونعناع', 'Fresh lemon and mint', 70],
+      ['🥛', '#e9eef2', 'عيران', 'Ayran', 'لبن بارد', 'Cold yogurt drink', 45] ] },
+  ];
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  let lang = 'ar';
+  try { if (localStorage.getItem('sufra_lang') === 'en' || location.hash === '#en') lang = 'en'; } catch (e) { /* ignore */ }
+
+  function draw() {
+    const t = T[lang], ar = lang === 'ar';
+    // each language gets its own lang and dir
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.title = t.name + (ar ? ' · المنيو' : ' · Menu');
+    document.getElementById('name').textContent = t.name;
+    document.getElementById('tag').textContent = t.tag;
+    document.querySelector('nav').setAttribute('aria-label', t.nav);
+    document.getElementById('cats').innerHTML = MENU.map((c) => `<li><a href="#${c.id}">${c[lang]}</a></li>`).join('');
+    document.getElementById('menu').innerHTML = MENU.map((c) => `
+      <section id="${c.id}"><h2>${c[lang]}</h2>
+        ${c.items.map(([icon, bg, nAr, nEn, dAr, dEn, price]) => {
+          const n = ar ? nAr : nEn, d = ar ? dAr : dEn;
+          return `<article class="item">
+            <div class="pic" style="background:${bg}" aria-hidden="true">${icon}</div>
+            <div><h3>${esc(n)}</h3><p>${esc(d)}</p></div>
+            <div class="side"><span class="price">${price} ${t.cur}</span>
+              <a class="order" target="_blank" rel="noopener" href="${WA + encodeURIComponent(t.msg + n + ' (' + price + ' ' + t.cur + ')')}" aria-label="${esc(t.order + ': ' + n)}">${t.order}</a></div>
+          </article>`;
+        }).join('')}
+      </section>`).join('');
+    const fab = document.getElementById('fab');
+    fab.textContent = t.fab; fab.href = WA + encodeURIComponent(t.hi);
+    document.getElementById('foot').innerHTML = t.foot;
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    watch();
+  }
+  document.querySelectorAll('.lang button').forEach((b) => b.onclick = () => { lang = b.dataset.l; try { localStorage.setItem('sufra_lang', lang); } catch (e) { /* ignore */ } draw(); });
+
+  // highlight the category you are reading
+  function watch() { onScroll(); }
+  function onScroll() {
+    const top = document.querySelector('nav').getBoundingClientRect().bottom + 12;
+    let cur = MENU[0].id;
+    document.querySelectorAll('main section').forEach((s) => { if (s.getBoundingClientRect().top <= top) cur = s.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = MENU[MENU.length - 1].id; // reached the end
+    document.querySelectorAll('nav a').forEach((a) => {
+      const on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({ inline: 'center', block: 'nearest' });
+      a.classList.toggle('on', on);
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  draw();
+</script>
+<script src="/promptjicode/assets/track.js" defer></script>
+</body>
+</html>
