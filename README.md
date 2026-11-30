@@ -210,6 +210,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/11-promise-all/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/11-promise-all/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">12</td>
+<td align="center">رتّب هالأرقام… سهلة؟</td>
+<td align="center">🟢 Junior</td>
+<td align="center">sort()</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/12-sort-numbers/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/12-sort-numbers/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>
