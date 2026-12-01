@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #13 · var ضد let قبل ما يتعرّفوا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .pick div { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px; }
+  .pick b { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .seg { display: flex; gap: 6px; direction: ltr; }
+  .seg button { flex: 1; font: 700 14px "JetBrains Mono", monospace; padding: 7px 0; border-radius: 10px; border: 2px solid var(--line); background: #14100d; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #1f1611; border-color: var(--accent); }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 15px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  pre .k { color: #ff7b72; } pre .e { color: var(--bad); } pre .o { color: var(--good); } pre .m { color: #8b949e; }
+  .run { width: 100%; margin: 12px 0; font: 700 16px Cairo, sans-serif; padding: 12px; border-radius: 14px; border: 2px solid var(--accent); background: rgba(226,161,92,.12); color: var(--ink); cursor: pointer; }
+  .mem { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .box { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; }
+  .box .n { font: 700 15px "JetBrains Mono", monospace; color: var(--muted); }
+  .box .v { font: 700 20px "JetBrains Mono", monospace; margin-top: 4px; }
+  .box.lock { border-color: #6b2c2c; } .box.lock .v { color: #ff9a9a; }
+  .box.undef .v { color: #ffd479; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #13 · 🟡 Mid · JavaScript</span>
+  <h1>استعملناهن قبل ما نعرّفهن… شو بيصير؟</h1>
+  <p class="sub">اختار لكل متغير <code>var</code> أو <code>let</code> أو <code>const</code>، وشغّل الكود الحقيقي. فوق بتشوف شو حجز JavaScript بالذاكرة قبل ما يبلّش التنفيذ.</p>
+
+  <div class="pick">
+    <div><b>المتغير a</b><div class="seg" id="sa"></div></div>
+    <div><b>المتغير b</b><div class="seg" id="sb"></div></div>
+  </div>
+  <pre id="code"></pre>
+  <button type="button" class="run" id="run">▶ شغّل الكود</button>
+  <div class="mem" id="mem"></div>
+  <pre id="out"><span class="m">// console</span></pre>
+
+  <section class="panel">
+    <p><b>ليش <code>undefined</code> وبعدين <code>ReferenceError</code>؟</b> قبل ما يشتغل أي سطر، JavaScript بيحجز مكان لكل متغير بالـ scope.</p>
+    <p><code>var</code> بيتحجز وبيتعبّى فوراً بـ <code>undefined</code>، فالسطر الأول بيطبع <code>undefined</code> بصمت.</p>
+    <p><code>let</code> و<code>const</code> بيتحجزوا كمان، بس بيضلّوا <b>مقفولين</b> لحد ما يوصل التنفيذ لسطر تعريفهن. هالمنطقة اسمها Temporal Dead Zone. فالسطر التاني بيوقع بخطأ <code>ReferenceError</code>، ووقف الكود هون.</p>
+    <p><b>القاعدة:</b> استعمل <code>let</code> و<code>const</code>، وعرّف المتغير قبل ما تستعملو. الخطأ الواضح أحسن من <code>undefined</code> ساكتة.</p>
+  </section>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const KW = ['var', 'let', 'const'];
+  const pick = { a: 'var', b: 'let' };
+  function seg(name) {
+    $('s' + name).innerHTML = KW.map((k) => `<button type="button" data-k="${k}" aria-pressed="${pick[name] === k}">${k}</button>`).join('');
+    $('s' + name).onclick = (e) => { const k = e.target.dataset.k; if (!k) return; pick[name] = k; draw(); };
+  }
+  const src = () => `console.log(a);\nconsole.log(b);\n${pick.a} a = 1;\n${pick.b} b = 2;`;
+  function draw() {
+    seg('a'); seg('b');
+    $('code').innerHTML = src().replace(/^(var|let|const)/gm, '<span class="k">$1</span>');
+    $('mem').innerHTML = '';
+    $('out').innerHTML = '<span class="m">// console</span>';
+  }
+  $('run').onclick = () => {
+    // 1) what JavaScript reserves before running any line
+    $('mem').innerHTML = ['a', 'b'].map((n) => {
+      const isVar = pick[n] === 'var';
+      return `<div class="box ${isVar ? 'undef' : 'lock'}"><div class="n">${pick[n]} ${n}</div><div class="v">${isVar ? 'undefined' : '🔒 مقفول'}</div></div>`;
+    }).join('');
+    // 2) run the real code and capture console.log
+    const lines = [];
+    const con = { log: (...x) => lines.push(`<span class="o">${x.map(String).join(' ')}</span>`) };
+    try { new Function('console', src())(con); lines.push('<span class="m">// ✓ reached the end</span>'); }
+    catch (err) { lines.push(`<span class="e">${err.name}: ${err.message}</span>`, '<span class="m">// ✗ stopped here</span>'); }
+    $('out').innerHTML = '<span class="m">// console</span>\n' + lines.join('\n');
+  };
+  draw();
+</script>
+</body>
+</html>

@@ -218,6 +218,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/12-sort-numbers/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/12-sort-numbers/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">13</td>
+<td align="center">استعملناهن… قبل ما نعرّفهن!</td>
+<td align="center">🟡 Mid</td>
+<td align="center">Hoisting</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/13-hoisting-tdz/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/13-hoisting-tdz/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>
