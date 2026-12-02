@@ -38,6 +38,8 @@
   .result b { color: var(--accent); }
   .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
   .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
@@ -63,6 +65,11 @@
     <p><b>القاعدة:</b> <code>fetch</code> بيفشل (reject) بس إذا الطلب <b>ما وصل</b> لأي سيرفر: نت مقطوع، أو دومين غلط، أو CORS. أي ردّ من السيرفر، حتى <code>404</code> و<code>500</code>، بيعتبره نجاح.</p>
     <p>لهيك افحص <code>res.ok</code> (بيكون <code>true</code> بس للـ 200 لـ 299)، وإذا كان <code>false</code> اعمل <code>throw</code> لحالك.</p>
   </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=async&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv04">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>Async · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
 
   <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
 </main>

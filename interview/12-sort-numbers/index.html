@@ -32,6 +32,8 @@
   button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
   .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
@@ -57,6 +59,11 @@
     <p><b>وانتبه:</b> <code>sort</code> بيغيّر المصفوفة الأصلية نفسها. إذا بدك نسخة: <code>[...nums].sort(…)</code> أو <code>nums.toSorted(…)</code>.</p>
     <p><b>وهلّق إذا…؟</b> <code>['b', 'a', 'B', 'A'].sort()</code> بيطلّع <code>['A', 'B', 'a', 'b']</code>، لأنو الأحرف الكبيرة رقمها أصغر بجدول الأحرف (A = 65، a = 97). جرّبها من الزر التاني.</p>
   </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/junior?topics=javascript&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv12">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>JavaScript · Junior</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
 
   <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
 </main>

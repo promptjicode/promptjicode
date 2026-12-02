@@ -36,6 +36,8 @@
   pre .e { color: var(--bad); } pre .o { color: var(--good); } pre .m { color: #8b949e; }
   .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
   .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
@@ -59,6 +61,11 @@
     <p><b>والحل؟</b> إذا بدك النتايج الناجحة حتى لو وحدة فشلت، استعمل <code>Promise.allSettled</code>: بيستنى الكل، وبيعطيك لكل وحدة <code>status</code>: <code>'fulfilled'</code> أو <code>'rejected'</code>.</p>
     <p><b>وهلّق إذا…؟</b> بالـ <code>allSettled</code> مع <code>map(x =&gt; x.status)</code> بيطبع <code>['fulfilled', 'rejected', 'fulfilled']</code>. جرّبها بالزر التاني.</p>
   </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=async&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv11">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>Async · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
 
   <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
 </main>

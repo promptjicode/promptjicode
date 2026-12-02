@@ -33,6 +33,8 @@
   button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
   .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
@@ -58,6 +60,11 @@
     <p><code>let</code> و<code>const</code> بيتحجزوا كمان، بس بيضلّوا <b>مقفولين</b> لحد ما يوصل التنفيذ لسطر تعريفهن. هالمنطقة اسمها Temporal Dead Zone. فالسطر التاني بيوقع بخطأ <code>ReferenceError</code>، ووقف الكود هون.</p>
     <p><b>القاعدة:</b> استعمل <code>let</code> و<code>const</code>، وعرّف المتغير قبل ما تستعملو. الخطأ الواضح أحسن من <code>undefined</code> ساكتة.</p>
   </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=javascript&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv13">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>JavaScript · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
 
   <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
 </main>

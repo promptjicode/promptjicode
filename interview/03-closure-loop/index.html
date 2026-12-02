@@ -53,6 +53,8 @@
   .real code { color: var(--good); }
   .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
   .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
   footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
   footer a { color: var(--accent); }
 </style>
@@ -87,6 +89,11 @@
     <p><b>القاعدة:</b> الـ closure بيمسك <b>المتغير نفسه</b>، مش نسخة من قيمته لحظة ما انعملت الدالة.</p>
     <p><code>var</code> بيعمل علبة وحدة للفانكشن كلها، فالدوال التلاتة بيقروا نفس العلبة بعد ما يخلص اللوب، وبيلاقوا فيها 3. <code>let</code> بيعمل علبة جديدة بكل لفّة، فكل دالة بتقرأ علبتها: 0 و1 و2.</p>
   </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=javascript&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv03">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>JavaScript · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
 
   <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
 </main>
