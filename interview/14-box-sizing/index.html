@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #14 · قديش عرض الصندوق؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b;
+          --c-content: #6f9bff; --c-pad: #7ddc9a; --c-border: #ffd479; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  .ctl { display: grid; gap: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .ctl label { display: grid; grid-template-columns: 90px 1fr 64px; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctl output { font: 700 14px "JetBrains Mono", monospace; direction: ltr; text-align: left; }
+  .seg { display: flex; gap: 6px; direction: ltr; }
+  .seg button { flex: 1; font: 700 13px "JetBrains Mono", monospace; padding: 8px 0; border-radius: 10px; border: 2px solid var(--line); background: #14100d; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #1f1611; border-color: var(--accent); }
+  .stage { margin: 14px 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 16px; padding: 18px 10px; overflow-x: auto; direction: ltr; }
+  .ruler { position: relative; height: 26px; margin-bottom: 8px; }
+  .ruler i { position: absolute; top: 12px; height: 2px; background: var(--accent); }
+  .ruler i::before, .ruler i::after { content: ""; position: absolute; top: -6px; width: 2px; height: 14px; background: var(--accent); }
+  .ruler i::before { left: 0; } .ruler i::after { right: 0; }
+  .ruler b { position: absolute; top: -6px; transform: translateX(-50%); font: 700 13px "JetBrains Mono", monospace; color: var(--accent); background: #0d1117; padding: 0 4px; }
+  #box { background: var(--c-pad); border-style: solid; border-color: var(--c-border); background-clip: border-box; }
+  #box .in { background: var(--c-content); height: 70px; display: grid; place-items: center; font: 700 13px "JetBrains Mono", monospace; color: #0d1117; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 14px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  .sum { margin-top: 10px; text-align: center; font-weight: 900; font-size: 18px; line-height: 1.8; }
+  .sum .m { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .sum .c1 { color: var(--c-content); } .sum .c2 { color: var(--c-pad); } .sum .c3 { color: var(--c-border); } .sum .t { color: var(--accent); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #14 · 🟢 Junior · CSS</span>
+  <h1>كتبنا <code>width: 200px</code>… وطلع أعرض؟</h1>
+  <p class="sub">حرّك الـ padding والـ border، وبدّل <code>box-sizing</code>، وشوف العرض الحقيقي للصندوق على الشاشة. هاد صندوق حقيقي، والرقم بيتقاس من المتصفح نفسو.</p>
+
+  <div class="ctl">
+    <label>width <input type="range" id="w" min="100" max="260" step="10" value="200"><output id="ow"></output></label>
+    <label>padding <input type="range" id="p" min="0" max="40" step="5" value="20"><output id="op"></output></label>
+    <label>border <input type="range" id="b" min="0" max="20" step="1" value="5"><output id="ob"></output></label>
+    <div class="seg" role="group" aria-label="box-sizing">
+      <button type="button" data-s="content-box" aria-pressed="true">content-box</button>
+      <button type="button" data-s="border-box" aria-pressed="false">border-box</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="ruler" id="ruler"><i></i><b></b></div>
+    <div id="box"><div class="in" id="in"></div></div>
+  </div>
+  <pre id="css"></pre>
+  <div class="sum" id="sum"></div>
+
+  <section class="panel">
+    <p><b>ليش 250px؟</b> افتراضياً <code>box-sizing: content-box</code>، يعني الـ <code>width</code> هو عرض المحتوى بس. الـ padding بينضاف من الجهتين (20 + 20)، والـ border كمان (5 + 5): <code>200 + 40 + 10 = 250</code>.</p>
+    <p><b>وهلّق إذا…؟</b> مع <code>box-sizing: border-box</code> الـ 200 بتصير العرض الكلي، والمحتوى بيصغر لـ <code>200 − 40 − 10 = 150px</code>. جرّبها من الزر.</p>
+    <p><b>القاعدة:</b> حط هالسطر بأول ملف الـ CSS، وهيك الـ <code>width</code> اللي بتكتبو هو العرض اللي بتشوفو:</p>
+    <pre>*, *::before, *::after { box-sizing: border-box; }</pre>
+  </section>
+
+  <a class="quiz" id="quiz" href="https://interview.promptjicode.com/frontend/junior?topics=css&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv14">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>CSS · Junior</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let sizing = 'content-box';
+  function draw() {
+    const w = +$('w').value, p = +$('p').value, b = +$('b').value;
+    $('ow').textContent = w + 'px'; $('op').textContent = p + 'px'; $('ob').textContent = b + 'px';
+    const box = $('box');
+    Object.assign(box.style, { width: w + 'px', padding: p + 'px', borderWidth: b + 'px', boxSizing: sizing });
+    const real = Math.round(box.getBoundingClientRect().width);          // measured by the browser
+    const content = Math.round($('in').getBoundingClientRect().width);
+    $('in').textContent = content + 'px';
+    const r = $('ruler'); r.querySelector('i').style.left = '0'; r.querySelector('i').style.width = real + 'px';
+    r.querySelector('b').style.left = real / 2 + 'px'; r.querySelector('b').textContent = real + 'px';
+    $('css').textContent = `.box {\n  width: ${w}px;\n  padding: ${p}px;\n  border: ${b}px solid;\n  box-sizing: ${sizing};\n}`;
+    $('sum').innerHTML = sizing === 'content-box'
+      ? `العرض الحقيقي: <span class="m"><span class="c1">${w}</span> + <span class="c2">${p}×2</span> + <span class="c3">${b}×2</span> = <span class="t">${real}px</span></span>`
+      : `العرض الحقيقي: <span class="m t">${real}px</span> · والمحتوى: <span class="m"><span class="t">${w}</span> − <span class="c2">${p}×2</span> − <span class="c3">${b}×2</span> = <span class="c1">${content}px</span></span>`;
+  }
+  ['w', 'p', 'b'].forEach((id) => $(id).addEventListener('input', draw));
+  document.querySelectorAll('.seg button').forEach((btn) => btn.onclick = () => {
+    sizing = btn.dataset.s;
+    document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === btn));
+    draw();
+  });
+  draw();
+</script>
+</body>
+</html>

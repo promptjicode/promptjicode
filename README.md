@@ -226,6 +226,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/13-hoisting-tdz/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/13-hoisting-tdz/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">14</td>
+<td align="center">كتبنا 200px… وطلع أعرض؟!</td>
+<td align="center">🟢 Junior</td>
+<td align="center">box-sizing</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/14-box-sizing/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/14-box-sizing/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>
