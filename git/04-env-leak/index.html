@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنقذتك من كارثة #04 · رفعت ملف .env على GitHub؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --blue: #9bb8ff; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--blue); border: 2px solid rgba(155,184,255,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  .cmds { display: grid; gap: 10px; margin-bottom: 16px; }
+  .cmd { display: flex; align-items: center; gap: 10px; background: #0d1117; border: 2px solid #2a313c; border-radius: 14px; padding: 10px 12px; direction: ltr; }
+  .cmd code { flex: 1; font-size: 16px; color: #e6edf3; }
+  .cmd code b { color: var(--good); font-weight: 400; }
+  .cmd button, .tabs button, .steps button { font: inherit; font-size: 13px; font-weight: 900; border-radius: 10px; padding: 6px 12px; cursor: pointer; border: 2px solid var(--line); background: var(--card); color: var(--ink); direction: rtl; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tabs button { font-size: 14px; padding: 8px 14px; }
+  .tabs button[aria-pressed="true"].bad { background: #2a1515; border-color: var(--bad); color: #ffb3b3; }
+  .tabs button[aria-pressed="true"].good { background: #13261a; border-color: var(--good); color: #9ef0b8; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; direction: ltr; margin: 8px 0; }
+  .steps button { font-family: "JetBrains Mono", monospace; font-weight: 700; direction: ltr; }
+  .steps button.run { background: var(--blue); color: #0d1424; border-color: var(--blue); }
+  .steps button:disabled { opacity: .35; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sim { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
+  .sim h2 { margin: 0 0 8px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .sim h2 button { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .term { margin-top: 10px; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 10px 12px; min-height: 60px; direction: ltr; font-family: "JetBrains Mono", monospace; font-size: 13px; color: #8b949e; white-space: pre-wrap; }
+  .term .e { color: var(--bad); }
+  .msg { margin-top: 10px; font-weight: 900; min-height: 26px; line-height: 1.8; }
+  .msg.bad { color: #ff9a9a; } .msg.good { color: var(--good); }
+  .warn { background: #2a2412; border: 2px solid #6b5a2c; color: #ffd479; border-radius: 16px; padding: 12px 16px; margin-top: 16px; line-height: 1.8; font-weight: 700; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 16px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+  .rl { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; }
+  .rl span { flex: 1; }
+  .rl .h { color: #febc2e; } .rl .y { color: #d2a8ff; }
+  .rl button { font: 700 12px Cairo, sans-serif; border-radius: 8px; padding: 3px 10px; cursor: pointer; border: 2px solid #2f6b45; background: #13261a; color: #9ef0b8; direction: rtl; }
+  .rl.now { background: rgba(155,184,255,.08); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .grid > div { background: #14100d; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .grid h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .f { font: 13px/1.9 "JetBrains Mono", monospace; direction: ltr; text-align: left; }
+  .f .x { color: #ff9a9a; } .f .ok { color: var(--good); } .f .dim { color: #6e7681; }
+  .key { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .key code { font-size: 14px; }
+  .pill { font: 900 12px Cairo, sans-serif; padding: 2px 10px; border-radius: 99px; }
+  .pill.on { background: #13261a; color: #9ef0b8; } .pill.off { background: #2a1515; color: #ffb3b3; } .pill.leak { background: #2a1515; color: #ffb3b3; }
+  .steps button.alt { background: #2a1515; color: #ffb3b3; border-color: var(--bad); }
+  .steps button.fix { background: var(--good); color: #0d1f14; border-color: var(--good); }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">🛟 أنقذتك من كارثة #04 · Git</span>
+  <h1>رفعت ملف <code>.env</code> على GitHub… وفيه كلمات السر؟</h1>
+  <p class="sub">حذف الملف ما بيكفي: بيضل محفوظ بتاريخ git، وأي حدا بيقدر يرجع يوصلو. <b>الحل الأساسي إنك تغيّر المفتاح</b>، وبعدين بتنظّف المشروع. جرّب بالمحاكي.</p>
+
+  <div class="cmds">
+    <div class="cmd" style="direction:rtl"><span style="flex:1;font-weight:900">1. 🔑 روح على لوحة الخدمة (Stripe، OpenAI، قاعدة البيانات…) وغيّر المفتاح. فوراً.</span></div>
+    <div id="cmds" class="cmds" style="margin:0"></div>
+  </div>
+
+  <section class="sim">
+    <h2><span>🧪 المحاكي</span><button type="button" id="again">من الأول</button></h2>
+    <div class="steps" id="steps"></div>
+    <div class="grid">
+      <div class="key"><span>🔑 المفتاح القديم:</span><code>sk_live_51Hx…9fQ</code><span class="pill" id="kst"></span><span id="knew"></span></div>
+      <div><h3>📦 GitHub (Public)</h3><div class="f" id="repo"></div></div>
+      <div><h3>💻 جهازك</h3><div class="f" id="local"></div></div>
+    </div>
+    <div class="term" id="term"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <div class="warn">⚠️ <code>git rm --cached</code> بيشيل الملف من الـ commits الجاية بس. النسخة القديمة بتضل بتاريخ git، وأي حدا بيقدر يشوفها بـ <code>git show</code>. منشان هيك تغيير المفتاح هو الأساس. وإذا بدك تمسحو من التاريخ كمان، في أدوات متل <code>git filter-repo</code>، بس هي بتعيد كتابة التاريخ ولازم الفريق كلو ينسّق معك.</div>
+
+  <section class="panel">
+    <p><b>1. غيّر المفتاح:</b> من لوحة الخدمة نفسها (Roll / Regenerate). هيك المفتاح القديم بيوقف يشتغل، وما عاد يفرق مين شافو. في بوتات بتمسح GitHub وبتلقط المفاتيح المرفوعة خلال دقايق.</p>
+    <p><b>2. <code>git rm --cached .env</code>:</b> بيشيل الملف من git، بس بيخليه على جهازك.</p>
+    <p><b>3. <code>.gitignore</code>:</b> ضيف سطر <code>.env</code> عليه، مشان ما يرجع ينرفع مرة تانية.</p>
+    <p><b>4.</b> <code>git commit</code> و<code>git push</code>. ونصيحة: حط بالريبو ملف <code>.env.example</code> فيه أسماء المتغيرات بس، بلا القيم.</p>
+  </section>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الكود</a></footer>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const COPY = ['git rm --cached .env', 'echo ".env" >> .gitignore', 'git commit -m "remove .env" && git push'];
+  $('cmds').innerHTML = COPY.map((c, i) => `<div class="cmd"><code><b>$</b> ${c.replace(/</g, '&lt;')}</code><button type="button" data-copy='${c}'>انسخ</button></div>`).join('');
+  $('cmds').addEventListener('click', (e) => {
+    const c = e.target.dataset.copy; if (!c) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => { e.target.textContent = '✓ انسخ'; setTimeout(() => e.target.textContent = 'انسخ', 1200); }).catch(() => {});
+  });
+
+  let st;   // pushed, deleted, rotated, cleaned, ignored
+  function restart() { st = { pushed: false, deleted: false, rotated: false, cleaned: false, ignored: false }; log = []; draw(); }
+  let log = [];
+  function draw() {
+    const inRepo = st.pushed && !st.deleted && !st.cleaned;
+    const inHistory = st.pushed;
+    $('repo').innerHTML = [
+      '📁 src/',
+      inRepo ? '<span class="x">📄 .env  ← 🌍 مكشوف</span>' : (st.pushed ? '<span class="dim">📄 .env (محذوف)</span>' : ''),
+      st.ignored ? '<span class="ok">📄 .gitignore  (.env)</span>' : '📄 .gitignore',
+      inHistory ? `<span class="${st.rotated ? 'dim' : 'x'}">🕓 بالتاريخ: .env ${st.rotated ? '(مفتاح ملغى)' : '← لسا بينقرا!'}</span>` : '',
+    ].filter(Boolean).join('<br>');
+    $('local').innerHTML = (st.deleted ? '<span class="dim">📄 .env (انحذف من جهازك كمان 😬)</span>' : '<span class="ok">📄 .env ✓</span>') + '<br>📁 src/';
+    $('kst').className = 'pill ' + (st.rotated ? 'off' : st.pushed ? 'leak' : 'on');
+    $('kst').textContent = st.rotated ? 'ملغى ✓' : st.pushed ? 'فعّال ومكشوف 😱' : 'فعّال';
+    $('knew').innerHTML = st.rotated ? '→ <code style="color:var(--good)">sk_live_8Kp…Q2m</code> <span class="pill on">جديد</span>' : '';
+    const steps = [];
+    if (!st.pushed) steps.push(['💥 git push (مع .env)', 'push', 'run']);
+    else {
+      if (!st.deleted && !st.cleaned) steps.push(['🗑 git rm .env (حذف وبس)', 'del', 'alt']);
+      steps.push(['🤖 بوت بيجرّب المفتاح', 'bot', 'alt']);
+      if (!st.rotated) steps.push(['🔑 غيّر المفتاح', 'rotate', 'fix']);
+      if (!st.cleaned && !st.deleted) steps.push(['git rm --cached .env', 'clean', 'fix']);
+      if (!st.ignored && (st.cleaned || st.deleted)) steps.push(['.gitignore + push', 'ignore', 'fix']);
+    }
+    $('steps').innerHTML = steps.map(([t, a, k]) => `<button type="button" class="${k}" data-a="${a}">▶ ${t}</button>`).join('');
+    $('term').innerHTML = log.join('\n') || '$ cat .env\nSTRIPE_KEY=sk_live_51Hx…9fQ\nDB_PASSWORD=Sup3r$ecret!';
+    if (st.rotated && st.ignored) say('good', '✓ هيك حميت مشروعك: المفتاح القديم ملغى، والملف ما عاد ينرفع.');
+  }
+  const say = (k, t) => { $('msg').className = 'msg ' + k; $('msg').textContent = t; };
+  $('steps').addEventListener('click', (e) => {
+    const a = e.target.closest('button')?.dataset.a; if (!a) return;
+    if (a === 'push') { st.pushed = true; log = ['$ git add . && git commit -m "add .env" && git push', 'To github.com:you/my-project.git  (public)']; say('bad', '😱 المفاتيح صارت على GitHub. شو بتعمل؟'); }
+    if (a === 'del') { st.deleted = true; log.push('$ git rm .env && git commit -m "delete .env" && git push', '$ git show HEAD~1:.env   # anyone can do this', '<span class="e">STRIPE_KEY=sk_live_51Hx…9fQ</span>'); say('bad', 'حذفتو؟ لسا بتاريخ git، وأي حدا بيقدر يوصلو. والأسوأ: انحذف من جهازك كمان.'); }
+    if (a === 'clean') { st.cleaned = true; log.push('$ git rm --cached .env', "rm '.env'"); say('', 'انشال من git، وضل على جهازك. بس لسا بالتاريخ… فالمفتاح لازم يتغيّر.'); }
+    if (a === 'ignore') { st.ignored = true; log.push('$ echo ".env" >> .gitignore', '$ git commit -m "remove .env" && git push', '✓ pushed'); if (!st.rotated) say('bad', 'المشروع نضيف، بس المفتاح القديم لسا شغّال ومحفوظ بالتاريخ. غيّرو!'); }
+    if (a === 'rotate') { st.rotated = true; log.push('# dashboard → API keys → Roll key', '✓ old key revoked · new key: sk_live_8Kp…Q2m'); say('good', '✓ المفتاح القديم ما عاد يشتغل. حط الجديد بـ .env على جهازك.'); }
+    if (a === 'bot') { log.push('🤖 curl -u sk_live_51Hx…9fQ: https://api.stripe.com/v1/charges', st.rotated ? '<span style="color:var(--good)">401 Unauthorized ✓ (المفتاح ملغى)</span>' : '<span class="e">200 OK 💸 البوت دخل على حسابك!</span>'); say(st.rotated ? 'good' : 'bad', st.rotated ? 'البوت ما قدر يعمل شي، لأنك غيّرت المفتاح.' : 'طالما ما غيّرت المفتاح، أي حدا بيقدر يستعملو.'); }
+    draw();
+  });
+  $('again').onclick = () => { restart(); say('', 'اضغط على الأمر الأحمر لتعمل الكارثة 😅'); };
+  $('again').onclick();
+</script>
+<script src="/promptjicode/assets/track.js" defer></script>
+</body>
+</html>

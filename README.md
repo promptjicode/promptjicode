@@ -270,6 +270,13 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/git/03-reflog/">▶ جرّب بالمحاكي</a></td>
 <td align="center"><a href="git/03-reflog/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">04</td>
+<td align="center">رفعت ملف .env على GitHub… وفيه كلمات السر؟</td>
+<td align="center">🔑 غيّر المفتاح · <code dir="ltr">rm --cached</code> · <code dir="ltr">.gitignore</code></td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/git/04-env-leak/">▶ جرّب بالمحاكي</a></td>
+<td align="center"><a href="git/04-env-leak/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">كيف تجرّب</h2>
