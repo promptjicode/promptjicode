@@ -234,6 +234,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/14-box-sizing/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/14-box-sizing/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">15</td>
+<td align="center">نفس الكود… وحدة بتعرف حالها والتانية لأ؟!</td>
+<td align="center">🟡 Mid</td>
+<td align="center">this · arrow function</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/15-this-arrow/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/15-this-arrow/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>

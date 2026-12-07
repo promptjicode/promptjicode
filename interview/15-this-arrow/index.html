@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #15 · this بالـ arrow function</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 15px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  pre .k { color: #ff7b72; } pre .s { color: #a5d6ff; } pre .f { color: #d2a8ff; } pre .m { color: #8b949e; }
+  pre .hot { background: rgba(226,161,92,.18); border-radius: 4px; }
+  .calls { display: grid; gap: 8px; margin: 14px 0; }
+  .call { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; direction: ltr; font: 700 15px "JetBrains Mono", monospace; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .call span { margin-left: auto; font: 700 12px Cairo, sans-serif; color: var(--muted); direction: rtl; }
+  .call[aria-pressed="true"] { border-color: var(--accent); background: rgba(226,161,92,.1); }
+  .res { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .box { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; }
+  .box .n { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .box .v { font: 700 20px "JetBrains Mono", monospace; margin-top: 4px; direction: ltr; }
+  .box.good { border-color: #2f6b45; } .box.good .v { color: var(--good); }
+  .box.bad { border-color: #6b2c2c; } .box.bad .v { color: #ff9a9a; }
+  .why { margin-top: 10px; font-weight: 700; line-height: 1.8; min-height: 54px; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #15 · 🟡 Mid · JavaScript</span>
+  <h1>نفس الكود… وحدة بتعرف حالها والتانية لأ؟</h1>
+  <p class="sub">اضغط على أي طريقة استدعاء، والكود بيشتغل فعلاً بالمتصفح. تحت بتشوف مين هو <code>this</code> جوّا الدالة، وشو رجّعت.</p>
+
+  <pre id="code"></pre>
+  <div class="calls" id="calls"></div>
+  <div class="res">
+    <div class="box" id="bThis"><div class="n">مين هو <code>this</code>؟</div><div class="v" id="vThis">—</div></div>
+    <div class="box" id="bOut"><div class="n">شو رجّعت؟</div><div class="v" id="vOut">—</div></div>
+  </div>
+  <p class="why" id="why">اختار استدعاء من فوق 👆</p>
+
+  <section class="panel">
+    <p><b>ليش <code>Yaman</code> وبعدين <code>undefined</code>؟</b> الدالة العادية بتاخد <code>this</code> من اللي قبل النقطة <b>وقت الاستدعاء</b>: <code>user.hi()</code> يعني <code>this = user</code>.</p>
+    <p>الـ arrow function <b>ما إلها <code>this</code> تبعها</b>. بتاخدو من المكان اللي انكتبت فيه، وهو برّا الـ object، يعني <code>window</code>. وما في <code>window.username</code>، فبتطلع <code>undefined</code>.</p>
+    <p><b>وهلّق إذا…؟</b> <code>setTimeout(user.hi, 0)</code> كمان بتطبع <code>undefined</code>، لأنك بعتّ الدالة لحالها بلا <code>user.</code> قبلها، فضاع الـ <code>this</code>. الحل: <code>setTimeout(() =&gt; user.hi(), 0)</code> أو <code>user.hi.bind(user)</code>.</p>
+    <p><b>القاعدة:</b> لا تستعمل arrow function كـ method جوّا object. واستعملها جوّا الـ methods لما بدك تحافظ على <code>this</code>.</p>
+  </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=javascript&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv15">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>JavaScript · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script>
+  // Classic (non-module) script: at the top level `this` is window, exactly like the browser console.
+  let seen;
+  const user = {
+    username: "Yaman",
+    hi() { seen = this; return this.username; },
+    bye: () => { seen = this; return this.username; },
+  };
+</script>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const CODE = ['const user = {', '  username: "Yaman",', '  hi() { return this.username; },', '  bye: () => this.username,', '};'];
+  const paint = (l) => l.replace(/"[^"]*"/g, '<span class="s">$&</span>').replace(/\b(const|return|this)\b/g, '<span class="k">$1</span>').replace(/\b(hi|bye)\b(?=\(|:)/g, '<span class="f">$1</span>');
+  const CALLS = [
+    { code: 'user.hi()', note: 'دالة عادية', line: 2, run: (done) => done(user.hi()),
+      why: 'قبل النقطة في <code>user</code>، فـ <code>this = user</code>.' },
+    { code: 'user.bye()', note: 'arrow function', line: 3, run: (done) => done(user.bye()),
+      why: 'الـ arrow ما إلها <code>this</code>. أخدتو من برّا الـ object، يعني <code>window</code>.' },
+    { code: 'setTimeout(user.hi, 0)', note: 'بعتنا الدالة لحالها', line: 2, run: (done) => setTimeout(function () { done(user.hi.call(this)); }, 0),
+      why: 'انبعتت الدالة بلا <code>user.</code> قبلها، فالمتصفح استدعاها بـ <code>this = window</code>.' },
+    { code: 'const f = user.hi; f()', note: 'نسخناها لمتغير', line: 2, run: (done) => { const f = user.hi; done(f()); },
+      why: 'ما في شي قبل النقطة. بدون strict mode بيصير <code>this = window</code>.' },
+    { code: 'setTimeout(() => user.hi(), 0)', note: '✓ الحل', line: 2, run: (done) => setTimeout(() => done(user.hi()), 0),
+      why: '✓ رجعنا استدعيناها بـ <code>user.hi()</code>، فـ <code>this = user</code>.' },
+    { code: 'user.hi.call({ username: "Sara" })', note: 'حددنا الـ this بإيدنا', line: 2, run: (done) => done(user.hi.call({ username: 'Sara' })),
+      why: '<code>call</code> بيخليك تحدد <code>this</code> بنفسك.' },
+  ];
+  $('calls').innerHTML = CALLS.map((c, i) => `<button type="button" class="call" data-i="${i}" aria-pressed="false"><code>${c.code.replace(/</g, '&lt;')}</code><span>${c.note}</span></button>`).join('');
+  function drawCode(hot) { $('code').innerHTML = CODE.map((l, i) => `<span class="${i === hot ? 'hot' : ''}">${paint(l)}</span>`).join('\n'); }
+  const who = (x) => x === user ? 'user' : x === window ? 'window' : x === undefined ? 'undefined' : JSON.stringify(x);
+  $('calls').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const c = CALLS[+b.dataset.i];
+    document.querySelectorAll('.call').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    drawCode(c.line); seen = null;
+    c.run((out) => {
+      const w = who(seen), ok = out !== undefined;
+      $('vThis').textContent = w; $('vOut').textContent = String(out);
+      $('bThis').className = 'box ' + (w === 'window' ? 'bad' : 'good');
+      $('bOut').className = 'box ' + (ok ? 'good' : 'bad');
+      $('why').innerHTML = c.why;
+    });
+  });
+  drawCode(-1);
+</script>
+</body>
+</html>
