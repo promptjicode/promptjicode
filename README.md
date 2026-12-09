@@ -106,6 +106,13 @@
 <td align="center"><a href="11-restaurant-menu/prompt.md">prompt.md</a></td>
 <td align="center"><a href="11-restaurant-menu/index.html">index.html</a></td>
 </tr>
+<tr>
+<td align="center">12</td>
+<td align="center">نفس الرحلة… بس إلك أغلى؟</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/12-personalized-pricing/">▶ افتح المحاكي</a></td>
+<td align="center"><a href="12-personalized-pricing/prompt.md">prompt.md</a></td>
+<td align="center"><a href="12-personalized-pricing/index.html">index.html</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">أسئلة المقابلات</h2>

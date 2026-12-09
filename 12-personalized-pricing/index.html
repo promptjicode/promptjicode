@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليش إلك أغلى؟ · محاكي التسعير الشخصي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0f1115; --card: #181b22; --line: #2a2f3a; --ink: #f2f4f8; --muted: #9aa3b5; --accent: #ffb547; --up: #ff7a7a; --ok: #7ddc9a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 18px 14px 50px; }
+  main { max-width: 640px; margin: 0 auto; }
+  .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  h1 { font-size: 24px; font-weight: 900; margin: 0; }
+  .demo { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; }
+  .flight { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .route { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 18px; }
+  .route small { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .price { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+  .price strong { font: 700 44px "JetBrains Mono", monospace; color: var(--accent); direction: ltr; }
+  .price span { font: 700 15px "JetBrains Mono", monospace; direction: ltr; padding: 2px 10px; border-radius: 99px; }
+  .price span.up { color: var(--up); background: rgba(255,122,122,.12); } .price span.eq { color: var(--ok); background: rgba(125,220,154,.12); }
+  .base { font-size: 12px; color: var(--muted); }
+  .ctl { margin-top: 12px; display: grid; gap: 10px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+  .row .h { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 14px; }
+  .row .h output { font: 700 13px "JetBrains Mono", monospace; color: var(--accent); direction: ltr; }
+  input[type=range] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; }
+  .seg { display: flex; gap: 6px; margin-top: 6px; }
+  .seg button { flex: 1; font: 700 14px Cairo, sans-serif; padding: 7px 0; border-radius: 10px; border: 1px solid var(--line); background: #11141a; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #1a1205; border-color: var(--accent); }
+  h2 { font-size: 16px; margin: 18px 0 8px; }
+  .bd { display: grid; gap: 6px; }
+  .f { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.6; }
+  .f b { font: 700 14px "JetBrains Mono", monospace; direction: ltr; min-width: 52px; text-align: center; border-radius: 8px; padding: 1px 0; }
+  .f b.up { color: var(--up); background: rgba(255,122,122,.1); } .f b.zero { color: var(--muted); background: #11141a; }
+  .f.hot { border-color: var(--accent); }
+  .calc { margin-top: 8px; background: #0b0d11; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 13px/1.7 "JetBrains Mono", monospace; color: var(--muted); direction: ltr; text-align: left; }
+  .calc em { font-style: normal; color: var(--accent); font-weight: 700; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14px; line-height: 1.8; }
+  .panel p { margin: 4px 0; } .panel b { color: var(--accent); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  footer { text-align: center; margin-top: 22px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>✈️ ليش إلك أغلى؟</h1>
+  <span class="demo">محاكاة تعليمية · الأرقام مش لشركة حقيقية</span>
+
+  <section class="flight" aria-live="polite">
+    <div class="route"><span>إسطنبول ← دبي</span><small>12 كانون الثاني · مسافر واحد</small></div>
+    <div class="price"><strong id="price">$300</strong><span id="delta" class="eq">±0%</span></div>
+    <div class="base">السعر الأساسي للرحلة: <span class="mono">$300</span></div>
+  </section>
+
+  <section class="ctl">
+    <div class="row"><div class="h">📱 نوع الجهاز</div>
+      <div class="seg" id="dev"><button type="button" data-v="android" aria-pressed="true">Android</button><button type="button" data-v="iphone" aria-pressed="false">iPhone</button></div></div>
+    <div class="row"><label class="h" for="searches">🔁 كم مرة بحثت عن نفس الرحلة <output id="oSearch"></output></label><input type="range" id="searches" min="1" max="10" value="1"></div>
+    <div class="row"><label class="h" for="hour">🕑 الساعة اللي دخلت فيها <output id="oHour"></output></label><input type="range" id="hour" min="0" max="23" value="14"></div>
+    <div class="row"><label class="h" for="battery">🔋 نسبة البطارية <output id="oBat"></output></label><input type="range" id="battery" min="5" max="100" step="1" value="80"></div>
+  </section>
+
+  <h2>🧮 كيف انحسب السعر؟</h2>
+  <div class="bd" id="bd"></div>
+  <div class="calc" id="calc"></div>
+
+  <h2>🔍 شو مثبت وشو إشاعة؟</h2>
+  <div class="panel">
+    <p><b>مثبت:</b> شركات الطيران بتغيّر الأسعار حسب الطلب والوقت والمقاعد الباقية (Dynamic Pricing).</p>
+    <p><b>عم يتحقّقوا فيه:</b> إنو يكون إلك سعر شخصي حسب معلوماتك (Personalized Pricing). جهات رقابية فتحت تحقيقات، والشركات بتنفي.</p>
+    <p><b>إشاعة لحد هلّق:</b> إنو البطارية بترفع السعر. ما في دليل إنو شركة بتعمل هيك، بس هي مثال منيح لفهم كيف ممكن تفكّر الخوارزمية.</p>
+  </div>
+
+  <h2>🛡 كيف تحمي حالك؟</h2>
+  <div class="panel">
+    <p>1. قارن السعر من جهاز تاني أو من حساب تاني قبل ما تحجز.</p>
+    <p>2. لا تحجز وانت مستعجل: البطارية خالصة، أو آخر الليل، أو بعد عشر مرات بحث.</p>
+    <p>3. شيّك على موقع شركة الطيران نفسها، مش بس مواقع المقارنة.</p>
+  </div>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">البرومبت والكود</a></footer>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const BASE = 300;
+  const st = { dev: 'android' };
+  function factors() {
+    const s = +$('searches').value, h = +$('hour').value, b = +$('battery').value;
+    const night = h < 6, evening = h >= 18;
+    return [
+      { icon: '📱', pct: st.dev === 'iphone' ? 12 : 0, key: 'dev',
+        text: st.dev === 'iphone' ? 'iPhone: الخوارزمية بتفترض إنك مستعد تدفع أكتر' : 'Android: ما في زيادة' },
+      { icon: '🔁', pct: (s - 1) * 3, key: 'searches',
+        text: s > 1 ? `بحثت ${s} مرات: باين إنك مهتم كتير ورح تحجز` : 'أول مرة بتبحث: ما في زيادة' },
+      { icon: night ? '🌙' : '☀️', pct: night ? 8 : evening ? 4 : 0, key: 'hour',
+        text: night ? 'نص الليل: غالباً حجز آخر لحظة' : evening ? 'المسا: زيادة صغيرة' : 'النهار: ما في زيادة' },
+      { icon: '🔋', pct: b < 20 ? 15 : b < 50 ? 5 : 0, key: 'battery',
+        text: b < 20 ? `البطارية ${b}%: ما عندك وقت تقارن الأسعار` : b < 50 ? `البطارية ${b}%: زيادة صغيرة` : `البطارية ${b}%: ما في زيادة` },
+    ];
+  }
+  let shown = BASE, target = BASE, raf = 0;
+  function tick() {
+    shown += (target - shown) * 0.25;
+    if (Math.abs(target - shown) < 0.5) shown = target; else raf = requestAnimationFrame(tick);
+    $('price').textContent = '$' + Math.round(shown);
+  }
+  let last = '';
+  function draw(changed) {
+    const s = +$('searches').value, h = +$('hour').value, b = +$('battery').value;
+    $('oSearch').textContent = s + '×';
+    $('oHour').textContent = String(h).padStart(2, '0') + ':00';
+    $('oBat').textContent = b + '%';
+    const fs = factors();
+    const mult = fs.reduce((m, f) => m * (1 + f.pct / 100), 1);
+    target = Math.round(BASE * mult);
+    const d = Math.round((mult - 1) * 100);
+    $('delta').textContent = d ? `+${d}%` : '±0%'; $('delta').className = d ? 'up' : 'eq';
+    $('bd').innerHTML = fs.map((f) => `<div class="f ${f.key === changed && f.pct ? 'hot' : ''}"><b class="${f.pct ? 'up' : 'zero'}">${f.pct ? '+' + f.pct + '%' : '0%'}</b><span>${f.icon} ${f.text}</span></div>`).join('');
+    $('calc').innerHTML = `$300 × ${fs.map((f) => (1 + f.pct / 100).toFixed(2)).join(' × ')}<br>= <em>$${target}</em>`;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+  $('dev').addEventListener('click', (e) => {
+    const v = e.target.dataset.v; if (!v) return;
+    st.dev = v; document.querySelectorAll('#dev button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === v)); draw('dev');
+  });
+  ['searches', 'hour', 'battery'].forEach((id) => $(id).addEventListener('input', () => draw(id)));
+  draw();
+</script>
+<script src="/promptjicode/assets/track.js" defer></script>
+</body>
+</html>
