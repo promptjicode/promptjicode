@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #16 · العدّاد اللي علق على 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 15px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  pre .k { color: #ff7b72; } pre .s { color: #a5d6ff; } pre .f { color: #d2a8ff; } pre .m { color: #8b949e; }
+  pre .hot { background: rgba(226,161,92,.18); border-radius: 4px; }
+  .grid { display: grid; gap: 12px; margin: 14px 0; }
+  .ctr { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; }
+  .ctr.bad { border-color: #6b2c2c; } .ctr.good { border-color: #2f6b45; } .ctr.warn { border-color: #6b5a2c; }
+  .ctr .top { display: flex; align-items: center; gap: 10px; }
+  .ctr .top b { font-size: 15px; } .ctr .top .tag { margin-inline-start: auto; font-size: 12px; font-weight: 900; padding: 2px 10px; border-radius: 99px; }
+  .bad .tag { background: #2a1515; color: #ffb3b3; } .good .tag { background: #13261a; color: #9ef0b8; } .warn .tag { background: #2a2412; color: #ffd479; }
+  .ctr pre { margin-top: 8px; font-size: 13px; }
+  .ctr .live { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .ctr .n { font: 700 46px "JetBrains Mono", monospace; min-width: 70px; text-align: center; direction: ltr; }
+  .bad .n { color: #ff9a9a; } .good .n { color: var(--good); } .warn .n { color: #ffd479; }
+  .ctr .meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .ctr .meta code { color: var(--ink); }
+  .run { width: 100%; font: 700 16px Cairo, sans-serif; padding: 12px; border-radius: 14px; border: 2px solid var(--accent); background: rgba(226,161,92,.12); color: var(--ink); cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #16 · 🟡 Mid · React</span>
+  <h1>العدّاد علق على 1… ليش؟</h1>
+  <p class="sub">تلات عدّادات React حقيقية بتشتغل سوا. نفس الـ <code>setInterval</code>، بس كل واحد بيحدّث الـ state بطريقة. اضغط تشغيل وراقب.</p>
+  <button type="button" class="run" id="run">▶ شغّل العدّادات</button>
+  <div id="root" class="grid"></div>
+
+  <section class="panel">
+    <p><b>ليش علق على 1؟</b> الـ <code>[]</code> فاضية، فالـ <code>useEffect</code> بيشتغل مرة وحدة بس، والدالة جوّا <code>setInterval</code> بتحفظ <code>count</code> متل ما كانت وقتها: <code>0</code>.</p>
+    <p>كل ثانية بتعمل <code>setCount(0 + 1)</code>، فالشاشة بتضل <code>1</code>. هاد اسمو <b>stale closure</b>: الدالة شايفة نسخة قديمة من الـ state.</p>
+    <p><b>الحل:</b> <code>setCount(c =&gt; c + 1)</code>. React بيبعتلك آخر قيمة كل مرة، وما بتحتاج تحط <code>count</code> بالـ dependencies.</p>
+    <p><b>وهلّق إذا…؟</b> <code>[count]</code> كمان بتشتغل، بس كل ثانية بينمسح الـ interval وبينعمل واحد جديد. شوف العدّاد التالت.</p>
+  </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=react&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv16">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>React · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script src="react.production.min.js"></script>
+<script src="react-dom.production.min.js"></script>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const { useState, useEffect, useRef, createElement: h } = React;
+  const paint = (l) => l.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/\b(const|return)\b/g, '<span class="k">$1</span>')
+    .replace(/\b(useEffect|setInterval|clearInterval|setCount)\b/g, '<span class="f">$1</span>');
+
+  // 1) stale closure: reads `count` from the first render only
+  function Stale({ onTick }) {
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+      const id = setInterval(() => { setCount(count + 1); onTick(); }, 1000);
+      return () => clearInterval(id);
+    }, []); // eslint-disable-line
+    return count;
+  }
+  // 2) updater function: React passes the latest value
+  function Updater({ onTick }) {
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+      const id = setInterval(() => { setCount((c) => c + 1); onTick(); }, 1000);
+      return () => clearInterval(id);
+    }, []);
+    return count;
+  }
+  // 3) [count]: works, but the interval is rebuilt on every change
+  function Deps({ onTick, onCreate }) {
+    const [count, setCount] = useState(0);
+    useEffect(() => {
+      onCreate();
+      const id = setInterval(() => { setCount(count + 1); onTick(); }, 1000);
+      return () => clearInterval(id);
+    }, [count]); // eslint-disable-line
+    return count;
+  }
+  const CARDS = [
+    { C: Stale, kind: 'bad', tag: '✗ علق', title: '[] + count + 1', code: 'useEffect(() => {\n  setInterval(() => {\n    setCount(count + 1);\n  }, 1000);\n}, []);' },
+    { C: Updater, kind: 'good', tag: '✓ الحل', title: '[] + c => c + 1', code: 'useEffect(() => {\n  setInterval(() => {\n    setCount(c => c + 1);\n  }, 1000);\n}, []);' },
+    { C: Deps, kind: 'warn', tag: '⚠ بيشتغل بس…', title: '[count] + count + 1', code: 'useEffect(() => {\n  const id = setInterval(() => {\n    setCount(count + 1);\n  }, 1000);\n  return () => clearInterval(id);\n}, [count]);' },
+  ];
+  function Card({ card, running }) {
+    const [ticks, setTicks] = useState(0);
+    const created = useRef(0); const [, force] = useState(0);
+    const onTick = () => setTicks((t) => t + 1);
+    const onCreate = () => { created.current += 1; force((x) => x + 1); };
+    return h('div', { className: 'ctr ' + card.kind },
+      h('div', { className: 'top' }, h('b', { dir: 'ltr' }, card.title), h('span', { className: 'tag' }, card.tag)),
+      h('pre', { dangerouslySetInnerHTML: { __html: paint(card.code) } }),
+      h('div', { className: 'live' },
+        h('div', { className: 'n' }, running ? h(card.C, { onTick, onCreate }) : 0),
+        h('div', { className: 'meta' },
+          h('div', null, '⏱ مرّ ', h('code', null, ticks), ' ثانية'),
+          card.C === Deps ? h('div', null, '🔁 الـ interval انعمل ', h('code', null, created.current), ' مرة') : null)));
+  }
+  function App() {
+    const [run, setRun] = useState(0);
+    useEffect(() => {
+      const b = document.getElementById('run');
+      b.onclick = () => setRun((r) => r + 1);
+    }, []);
+    useEffect(() => { document.getElementById('run').textContent = run ? '↺ من الأول' : '▶ شغّل العدّادات'; }, [run]);
+    return h(React.Fragment, null, CARDS.map((c, i) => h(Card, { key: i + '-' + run, card: c, running: run > 0 })));
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
