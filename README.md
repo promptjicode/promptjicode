@@ -300,6 +300,13 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/git/04-env-leak/">▶ جرّب بالمحاكي</a></td>
 <td align="center"><a href="git/04-env-leak/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">05</td>
+<td align="center">عملت commit… وفيه غلطة؟</td>
+<td align="center"><code dir="ltr">git commit --amend</code></td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/git/05-amend/">▶ جرّب بالمحاكي</a></td>
+<td align="center"><a href="git/05-amend/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">كيف تجرّب</h2>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنقذتك من كارثة #05 · git commit --amend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --blue: #9bb8ff; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--blue); border: 2px solid rgba(155,184,255,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  .cmds { display: grid; gap: 10px; margin-bottom: 16px; }
+  .cmd { display: flex; align-items: center; gap: 10px; background: #0d1117; border: 2px solid #2a313c; border-radius: 14px; padding: 10px 12px; direction: ltr; }
+  .cmd code { flex: 1; font-size: 16px; color: #e6edf3; }
+  .cmd code b { color: var(--good); font-weight: 400; }
+  .cmd button, .tabs button, .steps button { font: inherit; font-size: 13px; font-weight: 900; border-radius: 10px; padding: 6px 12px; cursor: pointer; border: 2px solid var(--line); background: var(--card); color: var(--ink); direction: rtl; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tabs button { font-size: 14px; padding: 8px 14px; }
+  .tabs button[aria-pressed="true"].bad { background: #2a1515; border-color: var(--bad); color: #ffb3b3; }
+  .tabs button[aria-pressed="true"].good { background: #13261a; border-color: var(--good); color: #9ef0b8; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; direction: ltr; margin: 8px 0; }
+  .steps button { font-family: "JetBrains Mono", monospace; font-weight: 700; direction: ltr; }
+  .steps button.run { background: var(--blue); color: #0d1424; border-color: var(--blue); }
+  .steps button:disabled { opacity: .35; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .sim { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 14px; }
+  .sim h2 { margin: 0 0 8px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .sim h2 button { font: inherit; font-size: 13px; font-weight: 700; background: none; border: 0; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .term { margin-top: 10px; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 10px 12px; min-height: 60px; direction: ltr; font-family: "JetBrains Mono", monospace; font-size: 13px; color: #8b949e; white-space: pre-wrap; }
+  .term .e { color: var(--bad); }
+  .msg { margin-top: 10px; font-weight: 900; min-height: 26px; line-height: 1.8; }
+  .msg.bad { color: #ff9a9a; } .msg.good { color: var(--good); }
+  .warn { background: #2a2412; border: 2px solid #6b5a2c; color: #ffd479; border-radius: 16px; padding: 12px 16px; margin-top: 16px; line-height: 1.8; font-weight: 700; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 16px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+  .rl { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; }
+  .rl span { flex: 1; }
+  .rl .h { color: #febc2e; } .rl .y { color: #d2a8ff; }
+  .rl button { font: 700 12px Cairo, sans-serif; border-radius: 8px; padding: 3px 10px; cursor: pointer; border: 2px solid #2f6b45; background: #13261a; color: #9ef0b8; direction: rtl; }
+  .rl.now { background: rgba(155,184,255,.08); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .grid > div { background: #14100d; border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .grid h3 { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+  .f { font: 13px/1.9 "JetBrains Mono", monospace; direction: ltr; text-align: left; }
+  .f .x { color: #ff9a9a; } .f .ok { color: var(--good); } .f .dim { color: #6e7681; }
+  .key { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .key code { font-size: 14px; }
+  .pill { font: 900 12px Cairo, sans-serif; padding: 2px 10px; border-radius: 99px; }
+  .pill.on { background: #13261a; color: #9ef0b8; } .pill.off { background: #2a1515; color: #ffb3b3; } .pill.leak { background: #2a1515; color: #ffb3b3; }
+  .steps button.alt { background: #2a1515; color: #ffb3b3; border-color: var(--bad); }
+  .steps button.fix { background: var(--good); color: #0d1f14; border-color: var(--good); }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  code { direction: ltr; unicode-bidi: isolate; }
+  .sub code, .warn code, .panel code { white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">🛟 أنقذتك من كارثة #05 · Git</span>
+  <h1>عملت commit… وفيه غلطة؟</h1>
+  <p class="sub">لا تعمل commit جديد اسمو "fix". <code>git commit --amend</code> بيصلّح آخر commit: بيبدّل الرسالة، أو بيضيف ملف نسيتو. <b>بس قبل الـ push.</b> جرّب بالمحاكي.</p>
+
+  <div class="cmds" id="cmds"></div>
+
+  <section class="sim">
+    <h2><span>🧪 المحاكي</span><button type="button" id="again">من الأول</button></h2>
+    <div class="steps" id="steps"></div>
+    <div class="grid">
+      <div><h3>📜 git log</h3><div class="f" id="log"></div></div>
+      <div><h3>📁 الملفات</h3><div class="f" id="files"></div></div>
+    </div>
+    <div class="term" id="term"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
+  </section>
+
+  <div class="warn">⚠️ الـ amend ما بيعدّل الـ commit القديم، بيبدّلو بـ commit جديد إلو hash جديد. إذا كنت عامل push، الـ amend بيخلّي تاريخك يختلف عن تاريخ GitHub، وبتضطر تعمل <code>push --force</code> وممكن تخرّب شغل فريقك. بعد الـ push استعمل <code>git revert</code> (<a href="../02-revert-after-push/">حلقة #02</a>).</div>
+
+  <section class="panel">
+    <p><b>1. الرسالة غلط:</b> <code>git commit --amend -m "fix: login"</code> بيبدّل رسالة آخر commit.</p>
+    <p><b>2. نسيت ملف:</b> <code>git add styles.css</code> وبعدها <code>git commit --amend --no-edit</code>. الملف بينضاف لنفس الـ commit، والرسالة بتضل متل ما هي.</p>
+    <p><b>قبل الـ push بس:</b> لأنو الـ amend بيغيّر آخر commit.</p>
+  </section>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الكود</a></footer>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const COPY = ['git commit --amend -m "fix: login"', 'git add styles.css', 'git commit --amend --no-edit'];
+  $('cmds').innerHTML = COPY.map((c) => `<div class="cmd"><code><b>$</b> ${c.replace(/</g, '&lt;')}</code><button type="button" data-copy='${c}'>انسخ</button></div>`).join('');
+  $('cmds').addEventListener('click', (e) => {
+    const c = e.target.dataset.copy; if (!c) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => { e.target.textContent = '✓ انسخ'; setTimeout(() => e.target.textContent = 'انسخ', 1200); }).catch(() => {});
+  });
+  const hex = () => Math.random().toString(16).slice(2, 9);
+  let st, log;
+  function restart() {
+    st = { hash: 'a1b2c3d', msg: 'fx: lgoin', files: ['login.js'], staged: false, pushed: null, old: [] };
+    log = ['$ git commit -m "fx: lgoin"', '[main a1b2c3d] fx: lgoin  · 1 file changed'];
+    draw(); say('', 'الرسالة فيها غلطة، ونسيت styles.css. صلّحهن قبل الـ push 👇');
+  }
+  function draw() {
+    const okMsg = st.msg === 'fix: login', hasCss = st.files.includes('styles.css');
+    $('log').innerHTML = [
+      ...st.old.map((o) => `<span class="dim" style="text-decoration:line-through">${o.hash} ${o.msg}</span>`),
+      `<span class="${okMsg ? 'ok' : 'x'}">${st.hash} ${st.msg}</span>  <span class="dim">(${st.files.join(', ')})</span>`,
+      st.pushed ? `<span class="dim">origin/main → ${st.pushed}${st.pushed !== st.hash ? ' <span class="x">≠ محلّي!</span>' : ''}</span>` : '',
+      '<span class="dim">7f3e9a1 add login page</span>',
+    ].filter(Boolean).join('<br>');
+    $('files').innerHTML = `<span class="ok">login.js ✓ بالـ commit</span><br>` + (hasCss ? '<span class="ok">styles.css ✓ بالـ commit</span>' : st.staged ? '<span class="ok">styles.css · staged</span>' : '<span class="x">styles.css ⚠️ برّا الـ commit</span>');
+    const steps = [];
+    if (!okMsg) steps.push(['git commit --amend -m "fix: login"', 'msg', 'fix']);
+    if (!hasCss && !st.staged) steps.push(['git add styles.css', 'add', 'run']);
+    if (st.staged) steps.push(['git commit --amend --no-edit', 'noedit', 'fix']);
+    if (!st.pushed) steps.push(['git push', 'push', 'run']);
+    else steps.push(['⚠️ amend بعد الـ push', 'late', 'alt']);
+    $('steps').innerHTML = steps.map(([t, a, k]) => `<button type="button" class="${k}" data-a="${a}" dir="${a === 'late' ? 'rtl' : 'ltr'}">▶ ${t}</button>`).join('');
+    $('term').innerHTML = log.join('\n');
+  }
+  const say = (k, t) => { $('msg').className = 'msg ' + k; $('msg').textContent = t; };
+  function amend(msg) { st.old.push({ hash: st.hash, msg: st.msg }); st.hash = hex(); if (msg) st.msg = msg; }
+  $('steps').addEventListener('click', (e) => {
+    const a = e.target.closest('button')?.dataset.a; if (!a) return;
+    if (a === 'msg') { amend('fix: login'); log.push('$ git commit --amend -m "fix: login"', `[main ${st.hash}] fix: login`); say('good', '✓ الرسالة صارت صح. لاحظ: الـ hash تغيّر، يعني صار commit جديد بدل القديم.'); }
+    if (a === 'add') { st.staged = true; log.push('$ git add styles.css'); say('', 'الملف جاهز. هلّق ضيفو لنفس الـ commit بلا ما تغيّر الرسالة.'); }
+    if (a === 'noedit') { st.staged = false; st.files.push('styles.css'); amend(); log.push('$ git commit --amend --no-edit', `[main ${st.hash}] ${st.msg}  · 2 files changed`); say('good', '✓ انضاف الملف لنفس الـ commit، والرسالة متل ما هي.'); }
+    if (a === 'push') { st.pushed = st.hash; log.push('$ git push', `To github.com:you/my-project.git  → ${st.hash}`); say(st.msg === 'fix: login' && st.files.length === 2 ? 'good' : 'bad', st.msg === 'fix: login' && st.files.length === 2 ? '✓ نضيف! صلّحت كل شي قبل الـ push.' : 'عملت push والغلطة لسا فيه… هلّق الـ amend صار خطر.'); }
+    if (a === 'late') { amend(st.msg === 'fix: login' ? 'fix: login!' : 'fix: login'); log.push('$ git commit --amend', `[main ${st.hash}] ${st.msg}`, '$ git push', '<span class="e"> ! [rejected] main -> main (non-fast-forward)</span>'); say('bad', '✗ تاريخك صار مختلف عن GitHub. بعد الـ push استعمل git revert بدل الـ amend.'); }
+    draw();
+  });
+  $('again').onclick = restart;
+  restart();
+</script>
+<script src="/promptjicode/assets/track.js" defer></script>
+</body>
+</html>
