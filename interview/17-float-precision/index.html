@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #17 · ليش 0.1 + 0.2 مش 0.3؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 15px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  pre .k { color: #ff7b72; } pre .s { color: #a5d6ff; } pre .f { color: #d2a8ff; } pre .m { color: #8b949e; }
+  pre .hot { background: rgba(226,161,92,.18); border-radius: 4px; }
+  .row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; margin: 14px 0 10px; direction: ltr; }
+  .row input { width: 100%; font: 700 20px "JetBrains Mono", monospace; padding: 10px; border-radius: 12px; border: 2px solid var(--line); background: #0d1117; color: #e6edf3; text-align: center; }
+  .row span { font: 900 24px "JetBrains Mono", monospace; color: var(--accent); }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .presets button { font: 700 13px "JetBrains Mono", monospace; border-radius: 10px; padding: 6px 10px; border: 2px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; direction: ltr; }
+  .out { display: grid; gap: 10px; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+  .card .k { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .card .v { font: 700 16px "JetBrains Mono", monospace; direction: ltr; text-align: left; word-break: break-all; margin-top: 4px; }
+  .card.bad { border-color: #6b2c2c; } .card.bad .v { color: #ff9a9a; } .card.good { border-color: #2f6b45; } .card.good .v { color: var(--good); }
+  .bits .one { color: var(--accent); } .bits .rep { text-decoration: underline; text-decoration-color: var(--bad); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #17 · 🟢 Junior · JavaScript</span>
+  <h1>ليش <code>0.1 + 0.2</code> مش <code>0.3</code>؟</h1>
+  <p class="sub">اكتب أي رقمين، وشوف الجمع الحقيقي بالمتصفح، والقيمة يلي انخزّنت فعلاً بالذاكرة، وكيف بيطلع الرقم بالـ binary.</p>
+
+  <div class="row"><input id="a" value="0.1" inputmode="decimal" aria-label="الرقم الأول"><span>+</span><input id="b" value="0.2" inputmode="decimal" aria-label="الرقم التاني"></div>
+  <div class="presets">
+    <button type="button" data-a="0.1" data-b="0.2">0.1 + 0.2</button>
+    <button type="button" data-a="0.5" data-b="0.25">0.5 + 0.25</button>
+    <button type="button" data-a="0.7" data-b="0.1">0.7 + 0.1</button>
+    <button type="button" data-a="1.1" data-b="2.2">1.1 + 2.2</button>
+  </div>
+  <div class="out" id="out"></div>
+
+  <section class="panel">
+    <p><b>ليش؟</b> الكمبيوتر بيخزّن الأرقام بالـ binary (0 و 1 بس). و<code>0.1</code> بالـ binary ما إلها نهاية: <code>0.000110011001100…</code> متل <code>1/3</code> بالعشري <code>0.3333…</code>. فلازم ينقصّ الرقم بمكان ما، وبيتخزّن <b>تقريباً</b>.</p>
+    <p>لما تجمع رقمين تقريبيين، الغلط الصغير بيبيّن: <code>0.30000000000000004</code>. فالمقارنة بـ <code>===</code> بتطلع <code>false</code>.</p>
+    <p><b>وهلّق إذا…؟</b> <code>0.5 + 0.25 === 0.75</code> بتطلع <code>true</code>! لأنو <code>0.5</code> و<code>0.25</code> هنّ نص وربع، وبالـ binary بيتكتبوا بالضبط. جرّبها من الزر.</p>
+    <p><b>القاعدة:</b> لا تقارن الكسور بـ <code>===</code>. استعمل <code>Math.abs(a - b) &lt; Number.EPSILON</code>، وللمصاري احسب بالقروش (أعداد صحيحة).</p>
+  </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/junior?topics=javascript&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv17">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>JavaScript · Junior</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // binary expansion of the fractional part (up to n bits), marking a repeating tail if it doesn't terminate
+  function bin(x, n = 28) {
+    const sign = x < 0 ? '-' : ''; x = Math.abs(x);
+    let ip = Math.floor(x), f = x - ip, s = '';
+    for (let i = 0; i < n && f > 0; i++) { f *= 2; const d = f >= 1 ? 1 : 0; s += d; f -= d; }
+    return { txt: sign + ip.toString(2) + '.' + (s || '0'), exact: f === 0 };
+  }
+  const card = (k, v, cls = '') => `<div class="card ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  function draw() {
+    const a = parseFloat($('a').value), b = parseFloat($('b').value);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) { $('out').innerHTML = card('اكتب رقمين', '—'); return; }
+    const sum = a + b, expect = parseFloat((a + b).toFixed(10));
+    const eq = sum === expect, near = Math.abs(sum - expect) < Number.EPSILON;
+    const ba = bin(a), bb = bin(b);
+    $('out').innerHTML = [
+      card(`<code>${a} + ${b}</code> بالمتصفح`, String(sum), eq ? 'good' : 'bad'),
+      card(`<code>${a} + ${b} === ${expect}</code>`, String(eq), eq ? 'good' : 'bad'),
+      card(`<code>Math.abs(sum - ${expect}) &lt; Number.EPSILON</code>`, String(near), near ? 'good' : 'bad'),
+      card(`${a} بالـ binary ${ba.exact ? '✓ بالضبط' : '… ما إلها نهاية، انقصّت'}`, `<span class="bits">${ba.txt}${ba.exact ? '' : '…'}</span>`, ba.exact ? 'good' : 'bad'),
+      card(`${b} بالـ binary ${bb.exact ? '✓ بالضبط' : '… ما إلها نهاية، انقصّت'}`, `<span class="bits">${bb.txt}${bb.exact ? '' : '…'}</span>`, bb.exact ? 'good' : 'bad'),
+      card(`${a} كيف انخزّنت فعلاً`, a.toPrecision(21)),
+    ].join('');
+  }
+  ['a', 'b'].forEach((id) => $(id).addEventListener('input', draw));
+  document.querySelectorAll('.presets button').forEach((btn) => btn.onclick = () => { $('a').value = btn.dataset.a; $('b').value = btn.dataset.b; draw(); });
+  draw();
+</script>
+</body>
+</html>

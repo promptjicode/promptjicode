@@ -257,6 +257,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/16-stale-closure/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/16-stale-closure/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">17</td>
+<td align="center">0.1 + 0.2… مش 0.3؟!</td>
+<td align="center">🟢 Junior</td>
+<td align="center">JS · floating point</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/17-float-precision/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/17-float-precision/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>
