@@ -265,6 +265,14 @@
 <td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/17-float-precision/">▶ جرّب بإيدك</a></td>
 <td align="center"><a href="interview/17-float-precision/README.md">README</a></td>
 </tr>
+<tr>
+<td align="center">18</td>
+<td align="center">z-index: 999… وطلع تحت؟!</td>
+<td align="center">🟡 Mid</td>
+<td align="center">CSS · z-index</td>
+<td align="center"><a href="https://promptjicode.github.io/promptjicode/interview/18-z-index/">▶ جرّب بإيدك</a></td>
+<td align="center"><a href="interview/18-z-index/README.md">README</a></td>
+</tr>
 </tbody>
 </table>
 <h2 dir="rtl">🛟 أنقذتك من كارثة</h2>

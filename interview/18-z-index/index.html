@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سؤال مقابلة #18 · z-index: 999… وتحت؟!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #120c09; --card: #1f1611; --line: #3a2a20; --ink: #fbf1e4; --muted: #b9a593; --accent: #e2a15c; --good: #7ddc9a; --bad: #ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Cairo, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  code, .mono { font-family: "JetBrains Mono", monospace; direction: ltr; unicode-bidi: isolate; }
+  .badge { display: inline-block; font-weight: 900; color: var(--accent); border: 2px solid rgba(226,161,92,.55); border-radius: 99px; padding: 4px 16px; font-size: 14px; }
+  h1 { font-size: 28px; font-weight: 900; margin: 10px 0 6px; }
+  .sub { color: var(--muted); line-height: 1.8; margin: 0 0 16px; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 15px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  pre .k { color: #ff7b72; } pre .s { color: #a5d6ff; } pre .f { color: #d2a8ff; } pre .m { color: #8b949e; }
+  pre .hot { background: rgba(226,161,92,.18); border-radius: 4px; }
+  .ctl { display: grid; gap: 10px; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px; }
+  .ctl .r { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 10px; font-weight: 900; }
+  .seg { display: flex; gap: 6px; direction: ltr; flex-wrap: wrap; }
+  .seg button { flex: 1; min-width: 70px; font: 700 13px "JetBrains Mono", monospace; padding: 8px 4px; border-radius: 10px; border: 2px solid var(--line); background: #14100d; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #1f1611; border-color: var(--accent); }
+  .ctl input[type=range] { width: 100%; accent-color: var(--accent); }
+  .stage { position: relative; height: 230px; margin: 14px 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 16px; overflow: hidden; direction: ltr; }
+  #wrap { position: absolute; inset: 20px; }
+  .box { width: 170px; height: 120px; border-radius: 14px; display: grid; place-items: center; font: 900 24px Cairo, sans-serif; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  #A { background: #d2384f; } #B { background: #3f6fd8; margin: -60px 0 0 90px; }
+  pre { margin: 0; background: #0d1117; border: 2px solid #2a313c; border-radius: 12px; padding: 12px 14px; font: 14px/1.8 "JetBrains Mono", monospace; color: #c9d1d9; direction: ltr; text-align: left; white-space: pre-wrap; }
+  .verdict { margin-top: 10px; text-align: center; font-weight: 900; font-size: 18px; line-height: 1.8; }
+  .verdict .a { color: #ff8a9a; } .verdict .b { color: #8fb0ff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .panel { background: var(--card); border: 2px solid var(--line); border-radius: 22px; padding: 18px; margin-top: 18px; line-height: 1.9; }
+  .panel b { color: var(--accent); }
+  .quiz { display: block; margin-top: 18px; text-decoration: none; color: var(--ink); background: linear-gradient(135deg, rgba(226,161,92,.16), rgba(226,161,92,.04)); border: 2px solid rgba(226,161,92,.55); border-radius: 22px; padding: 16px 18px; }
+  .quiz b { display: block; font-size: 18px; } .quiz span { color: var(--muted); font-size: 14px; } .quiz em { font-style: normal; color: var(--accent); font-weight: 900; }
+  footer { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">سؤال مقابلة فرونت إند #18 · 🟡 Mid · CSS</span>
+  <h1><code>z-index: 999</code>… وطلع تحت؟!</h1>
+  <p class="sub">غيّر الـ <code>position</code> والـ <code>z-index</code> لكل صندوق، وغيّر نوع الحاوية. الصناديق حقيقية، والمتصفح نفسو بيقرر مين فوق.</p>
+
+  <div class="ctl">
+    <div class="r"><span style="color:#ff8a9a">A</span><div class="seg" id="pA"></div></div>
+    <div class="r"><span>z A</span><input type="range" id="zA" min="0" max="999" value="999"></div>
+    <div class="r"><span style="color:#8fb0ff">B</span><div class="seg" id="pB"></div></div>
+    <div class="r"><span>z B</span><input type="range" id="zB" min="0" max="999" value="1"></div>
+    <div class="r"><span>الحاوية</span><div class="seg" id="pW"></div></div>
+  </div>
+
+  <div class="stage"><div id="wrap"><div class="box" id="A">A</div><div class="box" id="B">B</div></div></div>
+  <pre id="css"></pre>
+  <div class="verdict" id="verdict"></div>
+
+  <section class="panel">
+    <p><b>ليش B فوق؟</b> الـ <code>z-index</code> ما بيشتغل على عنصر <code>position</code> تبعو <code>static</code> (الافتراضي). فـ <code>z-index: 999</code> على A متل كأنها مش موجودة.</p>
+    <p>والمتصفح بيرسم العناصر العادية أول، وبعدين يلي إلها <code>position</code>. فـ B بيطلع فوق، حتى لو <code>z-index</code> تبعو 1 بس.</p>
+    <p><b>وهلّق إذا…؟</b> زيد <code>position: relative</code> على A: هلّق الـ 999 صار إلها معنى، وA بيطلع فوق.</p>
+    <p><b>انتبه:</b> جوّا حاوية <code>display: flex</code> أو <code>grid</code>، الـ <code>z-index</code> بيشتغل على الأولاد حتى لو static. جرّبها من زر الحاوية.</p>
+    <p><b>القاعدة:</b> الـ <code>z-index</code> بدو <code>position</code> (relative · absolute · fixed · sticky).</p>
+  </section>
+
+  <a class="quiz" href="https://interview.promptjicode.com/frontend/mid?topics=css&amp;utm_source=github&amp;utm_medium=demo&amp;utm_campaign=iv18">
+    <b>🎯 جاهز لأسئلة أكتر؟</b>
+    <span>اختبر حالك بـ 10 أسئلة <em>CSS · Mid</em> بأسلوب المقابلات، مع شرح كل جواب ←</span>
+  </a>
+
+  <footer>PromptjiCode · اكتبها صح… بتطلع صح · <a href="https://github.com/promptjicode/promptjicode">كل الأسئلة والكود</a></footer>
+</main>
+<script src="/promptjicode/assets/track.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const st = { pA: 'static', pB: 'relative', pW: 'block' };
+  const OPTS = { pA: ['static', 'relative', 'absolute'], pB: ['static', 'relative', 'absolute'], pW: ['block', 'flex'] };
+  function seg(k) {
+    $(k).innerHTML = OPTS[k].map((v) => `<button type="button" data-v="${v}" aria-pressed="${st[k] === v}">${v}</button>`).join('');
+    $(k).onclick = (e) => { const v = e.target.dataset.v; if (!v) return; st[k] = v; draw(); };
+  }
+  // who is painted on top at the overlap point? ask the browser
+  function topAt() {
+    const a = $('A').getBoundingClientRect(), b = $('B').getBoundingClientRect();
+    const x = (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2, y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+    return document.elementFromPoint(x, y)?.id;
+  }
+  function draw() {
+    ['pA', 'pB', 'pW'].forEach(seg);
+    const zA = +$('zA').value, zB = +$('zB').value;
+    $('wrap').style.display = st.pW;
+    $('wrap').style.alignItems = 'flex-start';
+    Object.assign($('A').style, { position: st.pA, zIndex: zA, left: st.pA === 'absolute' ? '0' : '', top: st.pA === 'absolute' ? '0' : '' });
+    Object.assign($('B').style, { position: st.pB, zIndex: zB, left: st.pB === 'absolute' ? '90px' : '', top: st.pB === 'absolute' ? '60px' : '', margin: st.pB === 'absolute' ? '0' : (st.pW === 'flex' ? '60px 0 0 -80px' : '-60px 0 0 90px') });
+    $('css').textContent = `.wrap { display: ${st.pW}; }\n.a { position: ${st.pA}; z-index: ${zA}; }\n.b { position: ${st.pB}; z-index: ${zB}; }`;
+    const top = topAt();
+    const aWorks = st.pA !== 'static' || st.pW === 'flex', bWorks = st.pB !== 'static' || st.pW === 'flex';
+    $('verdict').innerHTML = (top === 'A' ? '<span class="a">A فوق</span>' : '<span class="b">B فوق</span>') +
+      `<br><small>z-index تبع A ${aWorks ? 'شغّال ✓' : 'ما إلو مفعول ✗ (static)'} · z-index تبع B ${bWorks ? 'شغّال ✓' : 'ما إلو مفعول ✗ (static)'}</small>`;
+  }
+  ['zA', 'zB'].forEach((id) => $(id).addEventListener('input', draw));
+  draw();
+</script>
+</body>
+</html>
